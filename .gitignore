@@ -1,0 +1,32 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Python / uv / Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ML artifacts & logs (keep committed metadata/docs small)
+mlruns/
+mlartifacts/
+wandb/
+*.ckpt
+*.pt
+*.pth
+*.joblib
+*.pkl
+optuna.db
+
+# Generated outputs (review before committing submission files)
+# Keep validation_predictions.csv & scorer_results/ tracked only when finalized
+
+# OS
+.DS_Store
+
+# CatBoost training logs
+catboost_info/
