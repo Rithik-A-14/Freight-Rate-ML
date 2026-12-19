@@ -1,0 +1,202 @@
+{
+  "train": {
+    "name": "train-test.csv",
+    "rows": 48000,
+    "cols": 14,
+    "date_min": "2025-01-01",
+    "date_max": "2025-10-31",
+    "duplicate_rows": 0,
+    "missing": {
+      "weight": 300,
+      "market_index": 374
+    },
+    "duplicate_load_ids": 0,
+    "n_pickups": 64,
+    "n_deliveries": 64,
+    "n_lanes": 4014,
+    "same_city_loads": 0,
+    "equipment_counts": {
+      "Dry Van": 27202,
+      "Reefer": 12045,
+      "Flatbed": 8753
+    },
+    "distance_stats": {
+      "min": 70.0,
+      "p01": 121.899,
+      "median": 953.3,
+      "p99": 3029.304,
+      "max": 3439.8,
+      "non_positive": 0
+    },
+    "weight_stats": {
+      "min": -47500.0,
+      "p01": 9801.96,
+      "median": 31436.5,
+      "p99": 47500.0,
+      "max": 47500.0,
+      "non_positive": 292
+    },
+    "market_index_stats": {
+      "min": 0.6764,
+      "p01": 0.7829,
+      "median": 1.0558,
+      "p99": 1.4072,
+      "max": 1.4678,
+      "non_positive": 0
+    },
+    "quote_signal_stats": {
+      "min": 0.6923,
+      "p01": 1.3047,
+      "median": 2.0558,
+      "p99": 2.884,
+      "max": 3.6103,
+      "non_positive": 0
+    },
+    "posted_rate_stats": {
+      "min": 57.22,
+      "p01": 327.1688,
+      "median": 2030.76,
+      "p99": 5972.834,
+      "max": 25533.0,
+      "non_positive": 0
+    },
+    "distance_vs_haversine_ratio": {
+      "p01": 1.13,
+      "median": 1.182,
+      "p99": 1.404,
+      "gt_2_5x": 12,
+      "lt_0_8x": 0
+    },
+    "rate_per_mile_stats": {
+      "min": 0.3337,
+      "p01": 1.6735,
+      "median": 2.1453,
+      "p99": 3.1769,
+      "max": 14.1253
+    }
+  },
+  "validation": {
+    "name": "validation.csv",
+    "rows": 12000,
+    "cols": 13,
+    "date_min": "2025-11-01",
+    "date_max": "2025-12-31",
+    "duplicate_rows": 0,
+    "missing": {
+      "weight": 165,
+      "market_index": 249
+    },
+    "duplicate_load_ids": 0,
+    "n_pickups": 72,
+    "n_deliveries": 72,
+    "n_lanes": 4214,
+    "same_city_loads": 0,
+    "equipment_counts": {
+      "Dry Van": 6780,
+      "Reefer": 3051,
+      "Flatbed": 2169
+    },
+    "distance_stats": {
+      "min": 70.0,
+      "p01": 119.394,
+      "median": 953.6,
+      "p99": 3014.106,
+      "max": 3325.7,
+      "non_positive": 0
+    },
+    "weight_stats": {
+      "min": -47500.0,
+      "p01": -24820.66,
+      "median": 31193.0,
+      "p99": 47500.0,
+      "max": 47500.0,
+      "non_positive": 145
+    },
+    "market_index_stats": {
+      "min": 0.7236,
+      "p01": 0.791,
+      "median": 0.9229,
+      "p99": 1.0658,
+      "max": 1.099,
+      "non_positive": 0
+    },
+    "quote_signal_stats": {
+      "min": 1.2348,
+      "p01": 1.5422,
+      "median": 2.0512,
+      "p99": 2.5641,
+      "max": 2.8963,
+      "non_positive": 0
+    },
+    "distance_vs_haversine_ratio": {
+      "p01": 1.128,
+      "median": 1.182,
+      "p99": 1.414,
+      "gt_2_5x": 11,
+      "lt_0_8x": 0
+    }
+  },
+  "december": {
+    "name": "december-chart-inputs.csv",
+    "rows": 31,
+    "cols": 7,
+    "date_min": "2025-12-01",
+    "date_max": "2025-12-31",
+    "duplicate_rows": 0,
+    "missing": {
+      "predicted_rate": 31
+    },
+    "n_pickups": 1,
+    "n_deliveries": 1,
+    "n_lanes": 1,
+    "same_city_loads": 0,
+    "equipment_counts": {
+      "Dry Van": 31
+    },
+    "distance_stats": {
+      "min": 360.0,
+      "p01": 360.0,
+      "median": 360.0,
+      "p99": 360.0,
+      "max": 360.0,
+      "non_positive": 0
+    },
+    "weight_stats": {
+      "min": 32000.0,
+      "p01": 32000.0,
+      "median": 32000.0,
+      "p99": 32000.0,
+      "max": 32000.0,
+      "non_positive": 0
+    }
+  },
+  "drift_train_to_val": {
+    "unseen_pickups": [
+      "Allentown",
+      "Charlotte",
+      "Chicago",
+      "Jackson",
+      "Knoxville",
+      "Laredo",
+      "Norfolk",
+      "San Diego"
+    ],
+    "unseen_deliveries": [
+      "Allentown",
+      "Charlotte",
+      "Chicago",
+      "Jackson",
+      "Knoxville",
+      "Laredo",
+      "Norfolk",
+      "San Diego"
+    ],
+    "unseen_equipment": [],
+    "unseen_lanes_count": 736,
+    "val_rows_in_unseen_lanes": 1461,
+    "train_market_index_mean": 1.08339,
+    "val_market_index_mean": 0.92691,
+    "train_quote_signal_mean": 2.06247,
+    "val_quote_signal_mean": 2.05133
+  }
+}
