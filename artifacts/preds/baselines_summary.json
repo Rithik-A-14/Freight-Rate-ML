@@ -1,0 +1,282 @@
+{
+  "baseline_lane_median": {
+    "run_name": "baseline_lane_median",
+    "model_family": "Hierarchical Median",
+    "feature_mode": "reduced",
+    "target": "posted_rate",
+    "holdout_rmse": 680.5771,
+    "holdout_mae": 163.3952,
+    "holdout_mape": 7.2397,
+    "holdout_r2": 0.801109,
+    "cv_mean_rmse": 721.8082,
+    "cv_std_rmse": 47.0532,
+    "cv_mean_mae": 190.3117,
+    "cv_mean_mape": 8.1071,
+    "cv_mean_r2": 0.776076,
+    "folds": [
+      {
+        "fold": "2025-06",
+        "rmse": 784.7963909706292,
+        "mae": 260.71108927451394,
+        "mape": 10.127833415240623,
+        "r2": 0.7613665781524541
+      },
+      {
+        "fold": "2025-07",
+        "rmse": 767.6822114868872,
+        "mae": 199.5911197068404,
+        "mape": 8.298614591088723,
+        "r2": 0.7397377945978132
+      },
+      {
+        "fold": "2025-08",
+        "rmse": 701.0118532008529,
+        "mae": 169.52666736709392,
+        "mape": 7.807167555811294,
+        "r2": 0.774072071848364
+      },
+      {
+        "fold": "2025-09",
+        "rmse": 659.2308384858809,
+        "mae": 159.51156209850103,
+        "mape": 6.718150301629892,
+        "r2": 0.8127196329529904
+      },
+      {
+        "fold": "2025-10",
+        "rmse": 696.3198669159256,
+        "mae": 162.2178580259633,
+        "mape": 7.583528972271289,
+        "r2": 0.7924825776670018
+      }
+    ],
+    "mlflow_run_id": "fa34ab3f8a0d42dca03d5a7007e03c44",
+    "pred_bundle": "artifacts/preds/baseline_lane_median.npz",
+    "notes": "lane+eq -> lane -> eq -> global median",
+    "holdout_unseen_lane_rmse": 1445.3045
+  },
+  "baseline_lane_mean": {
+    "run_name": "baseline_lane_mean",
+    "model_family": "Hierarchical Mean",
+    "feature_mode": "reduced",
+    "target": "posted_rate",
+    "holdout_rmse": 724.3749,
+    "holdout_mae": 195.489,
+    "holdout_mape": 8.7006,
+    "holdout_r2": 0.774686,
+    "cv_mean_rmse": 754.0216,
+    "cv_std_rmse": 36.9308,
+    "cv_mean_mae": 215.4424,
+    "cv_mean_mape": 9.3377,
+    "cv_mean_r2": 0.755769,
+    "folds": [
+      {
+        "fold": "2025-06",
+        "rmse": 798.2180443236276,
+        "mae": 275.8816383665127,
+        "mape": 10.886516573781943,
+        "r2": 0.7531345249704534
+      },
+      {
+        "fold": "2025-07",
+        "rmse": 793.9119370048965,
+        "mae": 219.26291918467174,
+        "mape": 9.41525202073499,
+        "r2": 0.7216489815723011
+      },
+      {
+        "fold": "2025-08",
+        "rmse": 739.2799142513683,
+        "mae": 195.70246165236176,
+        "mape": 9.117869955628356,
+        "r2": 0.7487320996903313
+      },
+      {
+        "fold": "2025-09",
+        "rmse": 701.2773880711488,
+        "mae": 189.43984825307385,
+        "mape": 8.098589832857819,
+        "r2": 0.788067826112461
+      },
+      {
+        "fold": "2025-10",
+        "rmse": 737.4205841090361,
+        "mae": 196.92491062275823,
+        "mape": 9.170138248714547,
+        "r2": 0.7672618896327997
+      }
+    ],
+    "mlflow_run_id": "04899b6756f74d96b96e695a012fd0e9",
+    "pred_bundle": "artifacts/preds/baseline_lane_mean.npz",
+    "notes": "lane+eq -> lane -> eq -> global mean",
+    "holdout_unseen_lane_rmse": 1421.9082
+  },
+  "baseline_rate_per_mile": {
+    "run_name": "baseline_rate_per_mile",
+    "model_family": "Hierarchical RPM Median",
+    "feature_mode": "reduced",
+    "target": "rate_per_mile",
+    "holdout_rmse": 675.2855,
+    "holdout_mae": 154.8029,
+    "holdout_mape": 6.7029,
+    "holdout_r2": 0.804189,
+    "cv_mean_rmse": 712.9463,
+    "cv_std_rmse": 43.2601,
+    "cv_mean_mae": 180.2397,
+    "cv_mean_mape": 7.4935,
+    "cv_mean_r2": 0.781598,
+    "folds": [
+      {
+        "fold": "2025-06",
+        "rmse": 769.6031082525903,
+        "mae": 247.94090354545938,
+        "mape": 9.58968592492506,
+        "r2": 0.7705167982659865
+      },
+      {
+        "fold": "2025-07",
+        "rmse": 756.1886165320221,
+        "mae": 188.20937362596572,
+        "mape": 7.484037049340629,
+        "r2": 0.7474726499102191
+      },
+      {
+        "fold": "2025-08",
+        "rmse": 692.6622822749212,
+        "mae": 160.2101675163869,
+        "mape": 7.163364793744063,
+        "r2": 0.7794219586808409
+      },
+      {
+        "fold": "2025-09",
+        "rmse": 654.4763390367522,
+        "mae": 151.4207802149878,
+        "mape": 6.226645857689454,
+        "r2": 0.8154112954003181
+      },
+      {
+        "fold": "2025-10",
+        "rmse": 691.8011892513109,
+        "mae": 153.41726042237372,
+        "mape": 7.003952703097509,
+        "r2": 0.7951671536219219
+      }
+    ],
+    "mlflow_run_id": "e03fdace0d5946c6befd9c8171d3fe7d",
+    "pred_bundle": "artifacts/preds/baseline_rate_per_mile.npz",
+    "notes": "median(rate/dist) * dist fallback",
+    "holdout_unseen_lane_rmse": 254.2452
+  },
+  "baseline_ridge_reduced": {
+    "run_name": "baseline_ridge_reduced",
+    "model_family": "Ridge (alpha=10)",
+    "feature_mode": "reduced",
+    "target": "log1p(posted_rate)",
+    "holdout_rmse": 942.5468,
+    "holdout_mae": 423.1077,
+    "holdout_mape": 20.2498,
+    "holdout_r2": 0.618524,
+    "cv_mean_rmse": 926.4768,
+    "cv_std_rmse": 15.5048,
+    "cv_mean_mae": 417.3489,
+    "cv_mean_mape": 20.0031,
+    "cv_mean_r2": 0.631377,
+    "folds": [
+      {
+        "fold": "2025-06",
+        "rmse": 935.854790755305,
+        "mae": 438.61055032837777,
+        "mape": 20.15341611259276,
+        "r2": 0.6606606604897266
+      },
+      {
+        "fold": "2025-07",
+        "rmse": 907.9475955373437,
+        "mae": 399.7583379047542,
+        "mape": 19.064514321826035,
+        "r2": 0.6359427229032311
+      },
+      {
+        "fold": "2025-08",
+        "rmse": 928.2512347901873,
+        "mae": 406.9595905520841,
+        "mape": 20.499865608967347,
+        "r2": 0.6038585671111683
+      },
+      {
+        "fold": "2025-09",
+        "rmse": 949.4052666701571,
+        "mae": 425.56523507435827,
+        "mape": 19.22794555773816,
+        "r2": 0.6115630865683679
+      },
+      {
+        "fold": "2025-10",
+        "rmse": 910.9252981779396,
+        "mae": 415.85086010263586,
+        "mape": 21.06959812381971,
+        "r2": 0.6448576055929314
+      }
+    ],
+    "mlflow_run_id": "04cbd2f23c124464aada62e26a68376d",
+    "pred_bundle": "artifacts/preds/baseline_ridge_reduced.npz",
+    "notes": "OHE + scaled reduced features + city coords",
+    "holdout_unseen_lane_rmse": 643.3529
+  },
+  "baseline_ridge_full": {
+    "run_name": "baseline_ridge_full",
+    "model_family": "Ridge (alpha=10)",
+    "feature_mode": "full",
+    "target": "log1p(posted_rate)",
+    "holdout_rmse": 886.1014,
+    "holdout_mae": 424.7029,
+    "holdout_mape": 20.3286,
+    "holdout_r2": 0.662846,
+    "cv_mean_rmse": 888.0431,
+    "cv_std_rmse": 20.3217,
+    "cv_mean_mae": 414.6862,
+    "cv_mean_mape": 20.1384,
+    "cv_mean_r2": 0.661912,
+    "folds": [
+      {
+        "fold": "2025-06",
+        "rmse": 925.1513561869888,
+        "mae": 450.9461390066543,
+        "mape": 20.185228473248948,
+        "r2": 0.6683783666687861
+      },
+      {
+        "fold": "2025-07",
+        "rmse": 879.0298777865416,
+        "mae": 389.36358728402,
+        "mape": 19.932277807633657,
+        "r2": 0.6587635427810528
+      },
+      {
+        "fold": "2025-08",
+        "rmse": 865.1403232352806,
+        "mae": 391.4858977796537,
+        "mape": 19.79595231074225,
+        "r2": 0.6558939519758051
+      },
+      {
+        "fold": "2025-09",
+        "rmse": 891.3021824524046,
+        "mae": 429.9004173686055,
+        "mape": 19.292963431549055,
+        "r2": 0.6576524996151003
+      },
+      {
+        "fold": "2025-10",
+        "rmse": 879.5915645846777,
+        "mae": 411.73479891554075,
+        "mape": 21.485388621601334,
+        "r2": 0.6688695624087438
+      }
+    ],
+    "mlflow_run_id": "0e12cdcca2a14f759d7f2b58e911da67",
+    "pred_bundle": "artifacts/preds/baseline_ridge_full.npz",
+    "notes": "full features; dec preds from reduced Ridge",
+    "holdout_unseen_lane_rmse": 577.8882
+  }
+}
