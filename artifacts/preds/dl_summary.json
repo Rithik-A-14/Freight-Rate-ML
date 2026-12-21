@@ -1,0 +1,763 @@
+{
+  "device": "cuda",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "best_target_mode": "rpm",
+  "best_loss_name": "mse",
+  "ablation": [
+    {
+      "run_name": "dl_ablation_resnet_rpm_mse",
+      "target_mode": "rpm",
+      "loss_name": "mse",
+      "mlflow_run_id": "036d82d640504b5ba51d1f492e37ef48",
+      "rmse": 631.3789659912816,
+      "mae": 108.97463511991234,
+      "mape": 4.824614227542106,
+      "r2": 0.8288246034852347,
+      "best_epoch": 4
+    },
+    {
+      "run_name": "dl_ablation_resnet_log1p_mse",
+      "target_mode": "log1p",
+      "loss_name": "mse",
+      "mlflow_run_id": "bb3a87981eaf44478349aad29b11c31f",
+      "rmse": 632.9436637585982,
+      "mae": 108.97897213977184,
+      "mape": 5.0205130094177,
+      "r2": 0.8279751306455694,
+      "best_epoch": 8
+    },
+    {
+      "run_name": "dl_ablation_resnet_rpm_huber",
+      "target_mode": "rpm",
+      "loss_name": "huber",
+      "mlflow_run_id": "472df04bfbfc4b03a8e33f765953800b",
+      "rmse": 634.1425993582207,
+      "mae": 109.02320467712323,
+      "mape": 4.826366279933794,
+      "r2": 0.8273228069389542,
+      "best_epoch": 5
+    },
+    {
+      "run_name": "dl_ablation_resnet_log1p_huber",
+      "target_mode": "log1p",
+      "loss_name": "huber",
+      "mlflow_run_id": "a4c710e1756648f7b79668b17699826f",
+      "rmse": 645.8049304006148,
+      "mae": 155.45284858703357,
+      "mape": 6.877875017434144,
+      "r2": 0.8209130928926343,
+      "best_epoch": 17
+    }
+  ],
+  "models": [
+    {
+      "name": "dl_resnet_reduced",
+      "arch": "resnet",
+      "feature_mode": "reduced",
+      "target_mode": "rpm",
+      "loss_name": "mse",
+      "dec_safe": true,
+      "mlflow_run_id": "911fee0e4a814792ade384ef37480cf4",
+      "n_params": 744983,
+      "bundle_path": "artifacts/preds/dl_resnet_reduced.npz",
+      "holdout": {
+        "rmse": 631.1546865645221,
+        "mae": 106.01861405796822,
+        "mape": 4.717623945693199,
+        "r2": 0.828946192271673
+      },
+      "cv_mean": {
+        "rmse": 653.1984828938795,
+        "std_rmse": 32.0217231234551,
+        "mae": 166.04339523005535,
+        "mape": 7.050757203594671,
+        "r2": 0.8170410943849313
+      },
+      "cv_folds": [
+        {
+          "fold": "2025-06",
+          "rmse": 711.4461029139844,
+          "mae": 141.44646321118356,
+          "mape": 4.801508802006015,
+          "r2": 0.8038893026661356
+        },
+        {
+          "fold": "2025-07",
+          "rmse": 640.9914836119779,
+          "mae": 206.66116226014643,
+          "mape": 8.921248570578673,
+          "r2": 0.8185517977628959
+        },
+        {
+          "fold": "2025-08",
+          "rmse": 648.5528659860847,
+          "mae": 260.7170125389074,
+          "mape": 11.847900534238983,
+          "r2": 0.8066207094516544
+        },
+        {
+          "fold": "2025-09",
+          "rmse": 613.7020081079642,
+          "mae": 103.93305188754078,
+          "mape": 4.294775123867012,
+          "r2": 0.8376948463706337
+        },
+        {
+          "fold": "2025-10",
+          "rmse": 651.2999538493863,
+          "mae": 117.45928625249856,
+          "mape": 5.38835298728267,
+          "r2": 0.818448815673337
+        }
+      ],
+      "holdout_slices": [
+        {
+          "slice_group": "overall",
+          "slice_value": "all",
+          "n": 9523,
+          "rmse": 631.1547,
+          "mae": 106.0186,
+          "mape": 4.7176,
+          "r2": 0.828946,
+          "bias": -36.7364
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Dry Van",
+          "n": 5360,
+          "rmse": 652.9129,
+          "mae": 108.11,
+          "mape": 4.5906,
+          "r2": 0.803396,
+          "bias": -33.2106
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Flatbed",
+          "n": 1770,
+          "rmse": 503.2884,
+          "mae": 93.7452,
+          "mape": 4.8272,
+          "r2": 0.889813,
+          "bias": -25.5055
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Reefer",
+          "n": 2393,
+          "rmse": 665.6343,
+          "mae": 110.4123,
+          "mape": 4.921,
+          "r2": 0.831876,
+          "bias": -52.9406
+        },
+        {
+          "slice_group": "month",
+          "slice_value": "2025-09",
+          "n": 4670,
+          "rmse": 613.702,
+          "mae": 103.9331,
+          "mape": 4.2948,
+          "r2": 0.837695,
+          "bias": -19.3203
+        },
+        {
+          "slice_group": "month",
+          "slice_value": "2025-10",
+          "n": 4853,
+          "rmse": 647.5053,
+          "mae": 108.0255,
+          "mape": 5.1245,
+          "r2": 0.820558,
+          "bias": -53.4958
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "long_750_1500",
+          "n": 3232,
+          "rmse": 588.4962,
+          "mae": 102.8034,
+          "mape": 4.3578,
+          "r2": 0.346783,
+          "bias": -37.0311
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "medium_300_750",
+          "n": 2811,
+          "rmse": 283.5978,
+          "mae": 57.893,
+          "mape": 5.2336,
+          "r2": 0.451909,
+          "bias": -25.2749
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "short_<300",
+          "n": 779,
+          "rmse": 104.9502,
+          "mae": 24.5987,
+          "mape": 5.4516,
+          "r2": 0.689179,
+          "bias": -6.1588
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "xlong_>=1500",
+          "n": 2701,
+          "rmse": 950.3701,
+          "mae": 183.434,
+          "mape": 4.3995,
+          "r2": 0.400776,
+          "bias": -57.1309
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "missing",
+          "n": 65,
+          "rmse": 110.0748,
+          "mae": 77.6319,
+          "mape": 3.3233,
+          "r2": 0.99402,
+          "bias": -46.7112
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "negative",
+          "n": 59,
+          "rmse": 323.7789,
+          "mae": 93.3648,
+          "mape": 9.1954,
+          "r2": 0.953685,
+          "bias": -9.3784
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "positive",
+          "n": 9399,
+          "rmse": 634.7203,
+          "mae": 106.2944,
+          "mape": 4.6992,
+          "r2": 0.82719,
+          "bias": -36.8391
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "seen_lane",
+          "n": 9502,
+          "rmse": 631.8423,
+          "mae": 106.1407,
+          "mape": 4.7229,
+          "r2": 0.828619,
+          "bias": -36.8859
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "unseen_lane",
+          "n": 21,
+          "rmse": 73.6079,
+          "mae": 50.7788,
+          "mape": 2.3094,
+          "r2": 0.997321,
+          "bias": 30.9002
+        },
+        {
+          "slice_group": "city_seen",
+          "slice_value": "both_seen_cities",
+          "n": 9523,
+          "rmse": 631.1547,
+          "mae": 106.0186,
+          "mape": 4.7176,
+          "r2": 0.828946,
+          "bias": -36.7364
+        }
+      ],
+      "val_pred_stats": {
+        "min": 172.21654733022055,
+        "median": 2080.122694468498,
+        "max": 6894.982429750761,
+        "mean": 2404.046658522007
+      },
+      "dec_pred_stats": {
+        "min": 803.3921527862549,
+        "median": 821.0802841186523,
+        "max": 843.246603012085,
+        "mean": 821.3187088504915
+      }
+    },
+    {
+      "name": "dl_resnet_full",
+      "arch": "resnet",
+      "feature_mode": "full",
+      "target_mode": "rpm",
+      "loss_name": "mse",
+      "dec_safe": false,
+      "mlflow_run_id": "87ace237e4e94c12a8bc7cf47c406eb5",
+      "n_params": 758319,
+      "bundle_path": "artifacts/preds/dl_resnet_full.npz",
+      "holdout": {
+        "rmse": 631.9138964708457,
+        "mae": 104.39452095510562,
+        "mape": 4.6719069896411565,
+        "r2": 0.8285344268035989
+      },
+      "cv_mean": {
+        "rmse": 646.3912991747318,
+        "std_rmse": 33.071887465400614,
+        "mae": 145.21760101708804,
+        "mape": 6.200459959888433,
+        "r2": 0.8209776845998731
+      },
+      "cv_folds": [
+        {
+          "fold": "2025-06",
+          "rmse": 708.7735821776132,
+          "mae": 138.4684609198615,
+          "mape": 4.952072127297768,
+          "r2": 0.8053599003781926
+        },
+        {
+          "fold": "2025-07",
+          "rmse": 641.2329593459228,
+          "mae": 204.59589508788173,
+          "mape": 8.75437316656951,
+          "r2": 0.8184150608731422
+        },
+        {
+          "fold": "2025-08",
+          "rmse": 622.2340564049877,
+          "mae": 173.62280660141596,
+          "mape": 7.916866428594936,
+          "r2": 0.8219972336390061
+        },
+        {
+          "fold": "2025-09",
+          "rmse": 615.361134078799,
+          "mae": 102.8664856391666,
+          "mape": 4.272429590482358,
+          "r2": 0.8368160853635249
+        },
+        {
+          "fold": "2025-10",
+          "rmse": 644.3547638663362,
+          "mae": 106.53435683711427,
+          "mape": 5.106558486497598,
+          "r2": 0.8223001427454995
+        }
+      ],
+      "holdout_slices": [
+        {
+          "slice_group": "overall",
+          "slice_value": "all",
+          "n": 9523,
+          "rmse": 631.9139,
+          "mae": 104.3945,
+          "mape": 4.6719,
+          "r2": 0.828534,
+          "bias": -49.4751
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Dry Van",
+          "n": 5360,
+          "rmse": 653.2605,
+          "mae": 103.0792,
+          "mape": 4.4502,
+          "r2": 0.803187,
+          "bias": -45.2165
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Flatbed",
+          "n": 1770,
+          "rmse": 503.8557,
+          "mae": 97.5955,
+          "mape": 4.9401,
+          "r2": 0.889565,
+          "bias": -42.0471
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Reefer",
+          "n": 2393,
+          "rmse": 667.4171,
+          "mae": 112.3697,
+          "mape": 4.9701,
+          "r2": 0.830974,
+          "bias": -64.5081
+        },
+        {
+          "slice_group": "month",
+          "slice_value": "2025-09",
+          "n": 4670,
+          "rmse": 615.3611,
+          "mae": 102.8665,
+          "mape": 4.2724,
+          "r2": 0.836816,
+          "bias": -46.5749
+        },
+        {
+          "slice_group": "month",
+          "slice_value": "2025-10",
+          "n": 4853,
+          "rmse": 647.443,
+          "mae": 105.8649,
+          "mape": 5.0563,
+          "r2": 0.820593,
+          "bias": -52.2659
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "long_750_1500",
+          "n": 3232,
+          "rmse": 589.3799,
+          "mae": 99.576,
+          "mape": 4.1951,
+          "r2": 0.34482,
+          "bias": -48.3544
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "medium_300_750",
+          "n": 2811,
+          "rmse": 283.7983,
+          "mae": 58.5466,
+          "mape": 5.279,
+          "r2": 0.451134,
+          "bias": -33.5787
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "short_<300",
+          "n": 779,
+          "rmse": 105.5109,
+          "mae": 26.4388,
+          "mape": 5.7494,
+          "r2": 0.685849,
+          "bias": -13.2221
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "xlong_>=1500",
+          "n": 2701,
+          "rmse": 951.4129,
+          "mae": 180.3587,
+          "mape": 4.2999,
+          "r2": 0.399461,
+          "bias": -77.8158
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "missing",
+          "n": 65,
+          "rmse": 113.4099,
+          "mae": 83.7842,
+          "mape": 3.6207,
+          "r2": 0.993652,
+          "bias": -59.2194
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "negative",
+          "n": 59,
+          "rmse": 324.1615,
+          "mae": 89.2605,
+          "mape": 9.1175,
+          "r2": 0.953576,
+          "bias": -17.0592
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "positive",
+          "n": 9399,
+          "rmse": 635.4799,
+          "mae": 104.6321,
+          "mape": 4.6513,
+          "r2": 0.826777,
+          "bias": -49.6112
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "seen_lane",
+          "n": 9502,
+          "rmse": 632.6051,
+          "mae": 104.5342,
+          "mape": 4.678,
+          "r2": 0.828205,
+          "bias": -49.6161
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "unseen_lane",
+          "n": 21,
+          "rmse": 62.1378,
+          "mae": 41.2078,
+          "mape": 1.8998,
+          "r2": 0.998091,
+          "bias": 14.3004
+        },
+        {
+          "slice_group": "city_seen",
+          "slice_value": "both_seen_cities",
+          "n": 9523,
+          "rmse": 631.9139,
+          "mae": 104.3945,
+          "mape": 4.6719,
+          "r2": 0.828534,
+          "bias": -49.4751
+        }
+      ],
+      "val_pred_stats": {
+        "min": 183.69356791178384,
+        "median": 2092.476208615303,
+        "max": 6909.426774096489,
+        "mean": 2416.523944256304
+      },
+      "dec_pred_stats": {
+        "min": 803.3921527862549,
+        "median": 821.0802841186523,
+        "max": 843.246603012085,
+        "mean": 821.3187088504915
+      }
+    },
+    {
+      "name": "dl_ft_transformer_full",
+      "arch": "ft_transformer",
+      "feature_mode": "full",
+      "target_mode": "rpm",
+      "loss_name": "mse",
+      "dec_safe": false,
+      "mlflow_run_id": "1c9fff6c53d74300a6a47148ff0f76a2",
+      "n_params": 180929,
+      "bundle_path": "artifacts/preds/dl_ft_transformer_full.npz",
+      "holdout": {
+        "rmse": 632.939245520688,
+        "mae": 111.5244810410588,
+        "mape": 5.040022659193774,
+        "r2": 0.827977532262617
+      },
+      "cv_mean": {
+        "rmse": 644.7600732535092,
+        "std_rmse": 32.964048517950154,
+        "mae": 133.7285107798003,
+        "mape": 5.72014744626195,
+        "r2": 0.8219027399226239
+      },
+      "cv_folds": [
+        {
+          "fold": "2025-06",
+          "rmse": 707.7770715874685,
+          "mae": 134.93880081486174,
+          "mape": 4.908397918168325,
+          "r2": 0.8059068298188953
+        },
+        {
+          "fold": "2025-07",
+          "rmse": 631.5291568403959,
+          "mae": 156.923178116647,
+          "mape": 6.797940738554259,
+          "r2": 0.8238693397539611
+        },
+        {
+          "fold": "2025-08",
+          "rmse": 622.3088765146446,
+          "mae": 161.66036903747835,
+          "mape": 7.261489234194326,
+          "r2": 0.8219544234228845
+        },
+        {
+          "fold": "2025-09",
+          "rmse": 616.7872289493093,
+          "mae": 110.70090602444138,
+          "mape": 4.710864866383252,
+          "r2": 0.8360588539128655
+        },
+        {
+          "fold": "2025-10",
+          "rmse": 645.3980323757279,
+          "mae": 104.41929990557313,
+          "mape": 4.922044474009588,
+          "r2": 0.8217242527045134
+        }
+      ],
+      "holdout_slices": [
+        {
+          "slice_group": "overall",
+          "slice_value": "all",
+          "n": 9523,
+          "rmse": 632.9392,
+          "mae": 111.5245,
+          "mape": 5.04,
+          "r2": 0.827978,
+          "bias": -58.7912
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Dry Van",
+          "n": 5360,
+          "rmse": 652.6348,
+          "mae": 102.2682,
+          "mape": 4.4185,
+          "r2": 0.803564,
+          "bias": -37.93
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Flatbed",
+          "n": 1770,
+          "rmse": 508.4328,
+          "mae": 114.5823,
+          "mape": 5.7428,
+          "r2": 0.887549,
+          "bias": -76.5467
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Reefer",
+          "n": 2393,
+          "rmse": 670.082,
+          "mae": 129.9957,
+          "mape": 5.9124,
+          "r2": 0.829621,
+          "bias": -92.3844
+        },
+        {
+          "slice_group": "month",
+          "slice_value": "2025-09",
+          "n": 4670,
+          "rmse": 616.7872,
+          "mae": 110.7009,
+          "mape": 4.7109,
+          "r2": 0.836059,
+          "bias": -56.8446
+        },
+        {
+          "slice_group": "month",
+          "slice_value": "2025-10",
+          "n": 4853,
+          "rmse": 648.1022,
+          "mae": 112.317,
+          "mape": 5.3568,
+          "r2": 0.820227,
+          "bias": -60.6644
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "long_750_1500",
+          "n": 3232,
+          "rmse": 590.5667,
+          "mae": 107.5044,
+          "mape": 4.5133,
+          "r2": 0.342178,
+          "bias": -58.1639
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "medium_300_750",
+          "n": 2811,
+          "rmse": 285.4598,
+          "mae": 64.671,
+          "mape": 5.7104,
+          "r2": 0.444688,
+          "bias": -43.1873
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "short_<300",
+          "n": 779,
+          "rmse": 106.6741,
+          "mae": 31.2035,
+          "mape": 6.7679,
+          "r2": 0.678884,
+          "bias": -21.2486
+        },
+        {
+          "slice_group": "distance_bin",
+          "slice_value": "xlong_>=1500",
+          "n": 2701,
+          "rmse": 952.38,
+          "mae": 188.2619,
+          "mape": 4.4742,
+          "r2": 0.398239,
+          "bias": -86.6089
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "missing",
+          "n": 65,
+          "rmse": 114.9409,
+          "mae": 84.0216,
+          "mape": 3.4501,
+          "r2": 0.993479,
+          "bias": -57.2406
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "negative",
+          "n": 59,
+          "rmse": 327.0101,
+          "mae": 101.3241,
+          "mape": 9.5973,
+          "r2": 0.952756,
+          "bias": -41.2773
+        },
+        {
+          "slice_group": "weight_flag",
+          "slice_value": "positive",
+          "n": 9399,
+          "rmse": 636.5019,
+          "mae": 111.7787,
+          "mape": 5.0224,
+          "r2": 0.826219,
+          "bias": -58.9119
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "seen_lane",
+          "n": 9502,
+          "rmse": 633.6333,
+          "mae": 111.6875,
+          "mape": 5.047,
+          "r2": 0.827646,
+          "bias": -58.945
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "unseen_lane",
+          "n": 21,
+          "rmse": 53.4122,
+          "mae": 37.7414,
+          "mape": 1.881,
+          "r2": 0.998589,
+          "bias": 10.8144
+        },
+        {
+          "slice_group": "city_seen",
+          "slice_value": "both_seen_cities",
+          "n": 9523,
+          "rmse": 632.9392,
+          "mae": 111.5245,
+          "mape": 5.04,
+          "r2": 0.827978,
+          "bias": -58.7912
+        }
+      ],
+      "val_pred_stats": {
+        "min": 187.35166788101196,
+        "median": 2079.630642819405,
+        "max": 6749.572024941444,
+        "mean": 2405.357683811959
+      },
+      "dec_pred_stats": {
+        "min": 803.3921527862549,
+        "median": 821.0802841186523,
+        "max": 843.246603012085,
+        "mean": 821.3187088504915
+      }
+    }
+  ]
+}
