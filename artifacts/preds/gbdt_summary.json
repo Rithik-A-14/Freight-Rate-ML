@@ -1,0 +1,509 @@
+{
+  "smoke": false,
+  "seed": 42,
+  "mlflow_uri": "sqlite:///mlruns/mlflow.db",
+  "experiment_name": "freight_rate_ml",
+  "use_quote_signal": false,
+  "best_target_mode": "rpm",
+  "best_loss": "l1",
+  "best_full_model": "gbdt_catboost",
+  "best_reduced_model": "gbdt_best_reduced",
+  "target_loss_ablation": [
+    {
+      "target_mode": "rpm",
+      "loss": "l1",
+      "cv3_mean_rmse": 626.82,
+      "note": "winner from pre-restart full 3x3 ablation"
+    }
+  ],
+  "models": {
+    "gbdt_ridge_spline": {
+      "model_name": "gbdt_ridge_spline",
+      "feature_mode": "full",
+      "target_mode": "log1p",
+      "loss": "l2",
+      "params": {
+        "alpha": "10.0"
+      },
+      "holdout": {
+        "rmse": 658.1073,
+        "mae": 184.7173,
+        "mape": 7.803,
+        "r2": 0.814
+      },
+      "cv_mean_rmse": 646.6027,
+      "cv_mean_mae": 129.4536,
+      "val_pred_stats": {
+        "min": 181.86,
+        "median": 162753.79,
+        "mean": 136545.78,
+        "max": 162753.79
+      },
+      "dec_pred_stats": {
+        "min": 759.11,
+        "median": 162753.79,
+        "mean": 115829.71,
+        "max": 162753.79
+      },
+      "mlflow_run_id": "12b7dd5374124e2ba17c33b57e4ce643",
+      "bundle_path": "artifacts/preds/gbdt_ridge_spline.npz",
+      "notes": "Recovered from completed pre-restart MLflow run + .npz bundle"
+    },
+    "gbdt_huber_linear": {
+      "model_name": "gbdt_huber_linear",
+      "feature_mode": "full",
+      "target_mode": "log1p",
+      "loss": "huber",
+      "params": {
+        "alpha": "1.0"
+      },
+      "holdout": {
+        "rmse": 656.0911,
+        "mae": 176.483,
+        "mape": 7.442,
+        "r2": 0.8152
+      },
+      "cv_mean_rmse": 644.5883,
+      "cv_mean_mae": 117.8919,
+      "val_pred_stats": {
+        "min": 1.0,
+        "median": 1.0,
+        "mean": 339.77,
+        "max": 6753.49
+      },
+      "dec_pred_stats": {
+        "min": 1.0,
+        "median": 1.0,
+        "mean": 232.62,
+        "max": 895.4
+      },
+      "mlflow_run_id": "a987dd68a26a442999165330e2fac53a",
+      "bundle_path": "artifacts/preds/gbdt_huber_linear.npz",
+      "notes": "Recovered from completed pre-restart MLflow run + .npz bundle"
+    },
+    "gbdt_histgb": {
+      "model_name": "gbdt_histgb",
+      "feature_mode": "full",
+      "target_mode": "rpm",
+      "loss": "l1",
+      "params": {
+        "learning_rate": "0.05",
+        "max_iter": "400",
+        "max_leaf_nodes": "63",
+        "min_samples_leaf": "30"
+      },
+      "holdout": {
+        "rmse": 635.9406,
+        "mae": 115.6855,
+        "mape": 4.9827,
+        "r2": 0.8263
+      },
+      "cv_mean_rmse": 643.2473,
+      "cv_mean_mae": 116.65,
+      "val_pred_stats": {
+        "min": 174.32,
+        "median": 2034.79,
+        "mean": 2353.33,
+        "max": 6729.92
+      },
+      "dec_pred_stats": {
+        "min": 844.67,
+        "median": 847.62,
+        "mean": 847.57,
+        "max": 850.56
+      },
+      "mlflow_run_id": "36a57f5ca89041879959f0d9c1a9bfb5",
+      "bundle_path": "artifacts/preds/gbdt_histgb.npz",
+      "notes": "Recovered from completed pre-restart MLflow run + .npz bundle"
+    },
+    "gbdt_lightgbm": {
+      "model_name": "gbdt_lightgbm",
+      "feature_mode": "full",
+      "target_mode": "rpm",
+      "loss": "l1",
+      "params": {
+        "learning_rate": "0.05804904814262914",
+        "num_leaves": "39",
+        "min_child_samples": "21",
+        "subsample": "0.8894815592792549",
+        "colsample_bytree": "0.7480686221828206",
+        "reg_alpha": "0.003077180271250686",
+        "reg_lambda": "0.4311156945735044",
+        "n_estimators": "1400"
+      },
+      "holdout": {
+        "rmse": 635.8038,
+        "mae": 114.3911,
+        "mape": 4.9156,
+        "r2": 0.8264
+      },
+      "cv_mean_rmse": 643.0421,
+      "cv_mean_mae": 111.9209,
+      "val_pred_stats": {
+        "min": 182.95,
+        "median": 2033.9,
+        "mean": 2349.19,
+        "max": 6766.91
+      },
+      "dec_pred_stats": {
+        "min": 843.23,
+        "median": 851.6,
+        "mean": 851.02,
+        "max": 855.13
+      },
+      "mlflow_run_id": "f39979a216c540959b35e98889318352",
+      "bundle_path": "artifacts/preds/gbdt_lightgbm.npz",
+      "notes": "Recovered from completed pre-restart MLflow run + .npz bundle"
+    },
+    "gbdt_xgboost": {
+      "model_name": "gbdt_xgboost",
+      "feature_mode": "full",
+      "target_mode": "rpm",
+      "loss": "l1",
+      "params": {
+        "learning_rate": 0.05804904814262914,
+        "max_depth": 4,
+        "min_child_weight": 2.679812112301957,
+        "subsample": 0.8894815592792549,
+        "colsample_bytree": 0.7480686221828206,
+        "reg_alpha": 0.003077180271250686,
+        "reg_lambda": 0.4311156945735044,
+        "n_estimators": 1400
+      },
+      "holdout": {
+        "rmse": 637.4046,
+        "mae": 119.1717,
+        "mape": 5.0801,
+        "r2": 0.8255
+      },
+      "cv_mean_rmse": 643.1176,
+      "cv_mean_mae": 110.5001,
+      "cv_fold_rmses": [
+        706.2367,
+        630.0615,
+        613.5918,
+        619.0811,
+        646.6172
+      ],
+      "val_pred_stats": {
+        "min": 182.05,
+        "median": 2046.82,
+        "mean": 2364.25,
+        "max": 6800.55
+      },
+      "dec_pred_stats": {
+        "min": 838.34,
+        "median": 846.58,
+        "mean": 846.22,
+        "max": 850.19
+      },
+      "slice_diagnostics": [
+        {
+          "slice_group": "overall",
+          "slice_value": "all",
+          "n": 9523,
+          "rmse": 637.4046,
+          "mae": 119.1717,
+          "mape": 5.0801,
+          "r2": 0.825542,
+          "bias": -91.5867
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Dry Van",
+          "n": 5360,
+          "rmse": 658.4521,
+          "mae": 113.2787,
+          "mape": 4.6627,
+          "r2": 0.800046,
+          "bias": -88.9533
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Flatbed",
+          "n": 1770,
+          "rmse": 511.9944,
+          "mae": 121.0748,
+          "mape": 5.7203,
+          "r2": 0.885968,
+          "bias": -88.0413
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Reefer",
+          "n": 2393,
+          "rmse": 672.1699,
+          "mae": 130.9635,
+          "mape": 5.5416,
+          "r2": 0.828558,
+          "bias": -100.1075
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "seen_lane",
+          "n": 9502,
+          "rmse": 638.1013,
+          "mae": 119.317,
+          "mape": 5.0852,
+          "r2": 0.825207,
+          "bias": -91.7037
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "unseen_lane",
+          "n": 21,
+          "rmse": 64.8521,
+          "mae": 53.4308,
+          "mape": 2.8045,
+          "r2": 0.99792,
+          "bias": -38.6481
+        },
+        {
+          "slice_group": "city_seen",
+          "slice_value": "both_seen_cities",
+          "n": 9523,
+          "rmse": 637.4046,
+          "mae": 119.1717,
+          "mape": 5.0801,
+          "r2": 0.825542,
+          "bias": -91.5867
+        }
+      ],
+      "mlflow_run_id": "ab60bf8bdf234169af26a333c2585da4",
+      "bundle_path": "artifacts/preds/gbdt_xgboost.npz",
+      "notes": "Optuna-tuned XGBoost CUDA (10 trials)"
+    },
+    "gbdt_catboost": {
+      "model_name": "gbdt_catboost",
+      "feature_mode": "full",
+      "target_mode": "rpm",
+      "loss": "l1",
+      "params": {
+        "learning_rate": 0.03513049653867429,
+        "depth": 8,
+        "l2_leaf_reg": 7.259248719561363,
+        "random_strength": 1.8762437557517024,
+        "bagging_temperature": 0.15601864044243652,
+        "iterations": 900
+      },
+      "holdout": {
+        "rmse": 636.5126,
+        "mae": 117.8188,
+        "mape": 5.0903,
+        "r2": 0.826
+      },
+      "cv_mean_rmse": 642.838,
+      "cv_mean_mae": 109.5748,
+      "cv_fold_rmses": [
+        706.0479,
+        628.7161,
+        613.5449,
+        619.6946,
+        646.1866
+      ],
+      "val_pred_stats": {
+        "min": 184.18,
+        "median": 2029.46,
+        "mean": 2348.41,
+        "max": 6754.8
+      },
+      "dec_pred_stats": {
+        "min": 826.46,
+        "median": 834.6,
+        "mean": 834.25,
+        "max": 839.8
+      },
+      "slice_diagnostics": [
+        {
+          "slice_group": "overall",
+          "slice_value": "all",
+          "n": 9523,
+          "rmse": 636.5126,
+          "mae": 117.8188,
+          "mape": 5.0903,
+          "r2": 0.82603,
+          "bias": -90.0668
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Dry Van",
+          "n": 5360,
+          "rmse": 657.591,
+          "mae": 111.2828,
+          "mape": 4.655,
+          "r2": 0.800569,
+          "bias": -86.5609
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Flatbed",
+          "n": 1770,
+          "rmse": 511.865,
+          "mae": 122.4983,
+          "mape": 5.8173,
+          "r2": 0.886026,
+          "bias": -89.7859
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Reefer",
+          "n": 2393,
+          "rmse": 670.7656,
+          "mae": 128.9971,
+          "mape": 5.5275,
+          "r2": 0.829273,
+          "bias": -98.1272
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "seen_lane",
+          "n": 9502,
+          "rmse": 637.2063,
+          "mae": 117.9529,
+          "mape": 5.0953,
+          "r2": 0.825697,
+          "bias": -90.1614
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "unseen_lane",
+          "n": 21,
+          "rmse": 73.2182,
+          "mae": 57.1034,
+          "mape": 2.8103,
+          "r2": 0.997349,
+          "bias": -47.2497
+        },
+        {
+          "slice_group": "city_seen",
+          "slice_value": "both_seen_cities",
+          "n": 9523,
+          "rmse": 636.5126,
+          "mae": 117.8188,
+          "mape": 5.0903,
+          "r2": 0.82603,
+          "bias": -90.0668
+        }
+      ],
+      "mlflow_run_id": "cdc02a857cf3484dba1b91dbac96f904",
+      "bundle_path": "artifacts/preds/gbdt_catboost.npz",
+      "notes": "Optuna-tuned CatBoost native cats (6 trials)"
+    },
+    "gbdt_best_reduced": {
+      "model_name": "gbdt_best_reduced",
+      "feature_mode": "reduced",
+      "target_mode": "rpm",
+      "loss": "l1",
+      "params": {
+        "learning_rate": 0.03513049653867429,
+        "depth": 8,
+        "l2_leaf_reg": 7.259248719561363,
+        "random_strength": 1.8762437557517024,
+        "bagging_temperature": 0.15601864044243652,
+        "iterations": 900
+      },
+      "holdout": {
+        "rmse": 632.214,
+        "mae": 104.1931,
+        "mape": 4.6361,
+        "r2": 0.8284
+      },
+      "cv_mean_rmse": 642.1183,
+      "cv_mean_mae": 110.5114,
+      "cv_fold_rmses": [
+        707.6186,
+        630.1079,
+        612.6199,
+        613.9423,
+        646.3029
+      ],
+      "val_pred_stats": {
+        "min": 173.11,
+        "median": 2036.01,
+        "mean": 2356.82,
+        "max": 6805.42
+      },
+      "dec_pred_stats": {
+        "min": 812.48,
+        "median": 833.32,
+        "mean": 833.11,
+        "max": 844.94
+      },
+      "slice_diagnostics": [
+        {
+          "slice_group": "overall",
+          "slice_value": "all",
+          "n": 9523,
+          "rmse": 632.214,
+          "mae": 104.1931,
+          "mape": 4.6361,
+          "r2": 0.828372,
+          "bias": -64.0139
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Dry Van",
+          "n": 5360,
+          "rmse": 653.5656,
+          "mae": 99.0384,
+          "mape": 4.2155,
+          "r2": 0.803003,
+          "bias": -58.5869
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Flatbed",
+          "n": 1770,
+          "rmse": 506.3506,
+          "mae": 104.6822,
+          "mape": 5.2541,
+          "r2": 0.888468,
+          "bias": -64.624
+        },
+        {
+          "slice_group": "equipment",
+          "slice_value": "Reefer",
+          "n": 2393,
+          "rmse": 666.4816,
+          "mae": 115.377,
+          "mape": 5.121,
+          "r2": 0.831447,
+          "bias": -75.7183
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "seen_lane",
+          "n": 9502,
+          "rmse": 632.9052,
+          "mae": 104.3204,
+          "mape": 4.6414,
+          "r2": 0.828042,
+          "bias": -64.119
+        },
+        {
+          "slice_group": "lane_seen",
+          "slice_value": "unseen_lane",
+          "n": 21,
+          "rmse": 63.2159,
+          "mae": 46.5854,
+          "mape": 2.2341,
+          "r2": 0.998024,
+          "bias": -16.4265
+        },
+        {
+          "slice_group": "city_seen",
+          "slice_value": "both_seen_cities",
+          "n": 9523,
+          "rmse": 632.214,
+          "mae": 104.1931,
+          "mape": 4.6361,
+          "r2": 0.828372,
+          "bias": -64.0139
+        }
+      ],
+      "mlflow_run_id": "f28cc2ccb2a94f6f997a081c7ce843e1",
+      "bundle_path": "artifacts/preds/gbdt_best_reduced.npz",
+      "notes": "Reduced-feature catboost for december-chart-inputs.csv"
+    }
+  }
+}
